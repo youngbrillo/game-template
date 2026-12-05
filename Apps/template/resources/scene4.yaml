@@ -1,4 +1,10 @@
 settings: {name: Village, config: resources/scene4.yaml, script: ""}
+resources:
+  - resource: {type: 4, id: 0X0000000000000001, name: cube, path: cube}
+  - resource: {type: 4, id: 0X0000000000000002, name: sphere, path: sphere}
+  - resource: {type: 4, id: 0X0000000000000003, name: plane, path: plane}
+  - resource: {type: 4, id: 0X0000000000000004, name: torus, path: torus}
+  - resource: {type: 4, id: 0X0000000000000005, name: cylinder, path: cylinder}
 world:
   - entity: {name: Editor Camera, id: 0X08C7C3F6F3361B13}
     SceneCamera3D: {camera: {position: [-41.439625, 16.13427, 41.571682], target: [0, 6, 0], up: [0, 1, 0], fovy: 45, projection: 0}}
@@ -9,10 +15,10 @@ world:
     children:
       - entity: {name: ground, id: 0XFDFA73E50E1BA73D}
         Transform3D: {p: [0, -0.5, 0], s: [50, 1, 50], o: [0, 0, 0, 1]}
-        StaticMesh: {id: 0X0000000000000000, tint: FFFFFFFF}
+        StaticMesh: {visible: true, id: 0X0000000000000000, tint: FFFFFFFF}
         Rigidbody3D: {type: 0, gravityScale: 1, motionLocks: 0}
         BoxCollider3D: {autoSize: true, base: {density: 1, friction: 0.6, restitution: 0, isSensor: false, contactFlags: 0}}
   - entity: {name: Spinning cube, id: 0XC509EF300F9A89DF}
     Transform3D: {p: [0, 10.560892, 0], s: [5, 5, 5], o: [0, 0, 0, 1]}
-    StaticMesh: {id: 0X0000000000000000, tint: E49D46FF}
+    StaticMesh: {visible: true, id: 0X0000000000000001, tint: E49D46FF}
     ScriptComponent: {path: resources/object_rotator.lua}
