@@ -97,19 +97,13 @@ namespace lib
 
 			auto view = world.view<const Transform3D, const StaticMesh>().each();
 			for (auto&& [id, t, m] : view) {
-				models[m.id].transform = t.toMatrix();
-				DrawModel(models[m.id], Vector3Zeros, 1.0f, m.tint);
+				models[m.handle.GetUUID()].transform = t.toMatrix();
+				DrawModel(models[m.handle.GetUUID()], Vector3Zeros, 1.0f, m.tint);
 			}
 
 		}
 		virtual void onRenderUI() override {
 			DrawText(TextFormat("Scene: %s", settings.name.c_str()), 10, 10, 20, WHITE);
-
-			world.view<const Transform2D, const Sprite>(entt::exclude<components::HiddenTag>)
-				.each(Sprite::Render);
-
-			world.view<const Transform2D, const TextLabel>(entt::exclude<components::HiddenTag>)
-				.each(TextLabel::Render);
 
 
 		}
@@ -119,7 +113,7 @@ namespace lib
 			Entity e = Entity::Create(world, "box");
 			e.add<Transform3D>(t);
 			auto& mc = e.add<StaticMesh>();
-			mc.id= 0;
+			mc.handle = ModelHandle(0, nullptr);
 			mc.tint = tint;
 			e.disableSerialization();
 
@@ -136,7 +130,7 @@ namespace lib
 			Entity e = Entity::Create(world, "sphere");
 			auto& t = e.add<Transform3D>(p_position);
 			auto& mc = e.add<StaticMesh>();
-			mc.id = 1;
+			mc.handle = ModelHandle(1, nullptr);
 			mc.tint = tint;
 			e.disableSerialization();
 

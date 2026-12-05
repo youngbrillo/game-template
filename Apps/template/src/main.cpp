@@ -11,6 +11,8 @@
 #include "lib/core/input_manager.hpp"
 
 #include "tinyfiledialogs.h"
+#include <lib/resources/resource_manager.hpp>
+#include <lib/resources/resource_registry.hpp>
 
 namespace lib
 {
@@ -27,12 +29,14 @@ int main(int argc, char** argv)
 	state.load("app.config.yaml");
 	state.initApp();
 
+	auto& resources = *ResourceManager::GetSingleton().GetRegistry();
+	
 	lib::SceneSettings settings = state
 		.scenes
 		.GetCurrentEntry()
 		.toSceneSettings();
 
-	state.generators[SceneType_2D] = CreateTemplateSceneWrapper;
+	state.generators[SceneType_2D] = Scene3D::Generate;
 	state.generators[SceneType_3D] = CreateTemplateSceneWrapper;
 	state.generators[SceneType_Custom] = CreateTemplateSceneWrapper;
 
@@ -65,6 +69,7 @@ int main(int argc, char** argv)
 		lib::EditorBeginDraw();
 			state.renderImGuiMainMenu(scene);
 			scene->inspect();
+
 		lib::EditorEndDraw();
 		EndDrawing();
 	}
@@ -73,6 +78,7 @@ int main(int argc, char** argv)
 	scene = nullptr;
 
 	state.save("app.config.yaml");
+	resources.UnloadAll();
 	state.shutdownApp();
 	return 0;
 }

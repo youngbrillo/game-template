@@ -1,0 +1,7 @@
+resource:
+  type: 1
+  name: checkered texture
+  # generator: {type: 2, width: 32, height: 32, x: 4, y: 4, colorA: 0xffffffff, colorB: 0x000000ff}
+  generator: {type: 0, path: resources/assets/textures/checkered.png}
+  filter: 0
+  wrap: 0

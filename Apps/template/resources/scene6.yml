@@ -1,0 +1,29 @@
+settings: {name: Scene 6, config: resources/scene6.yml, script: ""}
+resources:
+  - resource: {type: 1, id: 0X90B3FA1E3B0DED0E, name: texture_08, path: C:/GameDev/Assets/kenny/prototype-textures/PNG/Green/texture_08.png, filter: 0, wrap: 0}
+  - resource: {type: 1, id: 0X651B4B4D486D737A, name: texture_07, path: C:/GameDev/Assets/kenny/prototype-textures/PNG/Green/texture_07.png, filter: 0, wrap: 0}
+  - resource: {type: 3, id: 0XA6D12DA0E18F2BC7, name: Kenney High, path: C:/GameDev/Assets/kenny/kenney-fonts/Fonts/Kenney High.ttf, size: 24, filter: 0}
+  - resource: {type: 3, id: 0X1DEE247C4DB79AA5, name: Kenney Future Narrow, path: C:/GameDev/Assets/kenny/kenney-fonts/Fonts/Kenney Future Narrow.ttf, size: 24, filter: 0}
+world:
+  - entity: {name: Editor Camera, id: 0X9D816C1476671804}
+    SceneCamera3D: {camera: {position: [-10.13828, 4.401397, -31.43409], target: [0, 0, 0], up: [0, 1, 0], fovy: 45, projection: 0}}
+    CameraController3D: {enabled: true, mode: 4}
+  - entity: {name: Scene, id: 0X02336912301FA51A}
+    children:
+      - entity: {name: ground, id: 0X716363669D6B3D15}
+        Transform3D: {p: [0, -0.5, 0], s: [20, 1, 20], o: [0, 0, 0, 1]}
+        StaticMesh: {id: 0X0000000000000001, tint: A19191FF}
+      - entity: {name: walls, id: 0XCE1B90CB329256AC}
+        children:
+          - entity: {name: wall (1), id: 0XFF7AAD02AC99B1C0}
+            Transform3D: {p: [0, 0.5, 9.5], s: [20, 1, 1], o: [0, 0, 0, 1]}
+            StaticMesh: {id: 0X0000000000000001, tint: FFFFFFFF}
+          - entity: {name: wall (2), id: 0XDBFB78AD0C9EA344}
+            Transform3D: {p: [0, 0.5, -9.5], s: [20, 1, 1], o: [0, 0, 0, 1]}
+            StaticMesh: {id: 0X0000000000000001, tint: FFFFFFFF}
+          - entity: {name: wall (3), id: 0XFE46F4FB2A32E0AD}
+            Transform3D: {p: [-9.5, 0.5, 0], s: [1, 1, 20], o: [0, 0, 0, 1]}
+            StaticMesh: {id: 0X0000000000000001, tint: FFFFFFFF}
+          - entity: {name: wall (4), id: 0X1D9EC1E5F2B6596D}
+            Transform3D: {p: [9.5, 0.5, 0], s: [1, 1, 20], o: [0, 0, 0, 1]}
+            StaticMesh: {id: 0X0000000000000001, tint: FFFFFFFF}

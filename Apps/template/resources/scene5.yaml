@@ -1,12 +1,32 @@
 settings: {name: "scene 5: textures", config: resources/scene5.yaml, script: ""}
+resources:
+  - resource: {type: 1, id: 0X651B4B4D486D737A, name: texture_07, path: C:/GameDev/Assets/kenny/prototype-textures/PNG/Green/texture_07.png, filter: 0, wrap: 0}
+  - resource: {type: 1, id: 0X90B3FA1E3B0DED0E, name: texture_08, path: C:/GameDev/Assets/kenny/prototype-textures/PNG/Green/texture_08.png, filter: 0, wrap: 0}
+  - resource: {type: 3, id: 0X1DEE247C4DB79AA5, name: Kenney Future Narrow, path: C:/GameDev/Assets/kenny/kenney-fonts/Fonts/Kenney Future Narrow.ttf, size: 24, filter: 0}
+  - resource: {type: 3, id: 0XA6D12DA0E18F2BC7, name: Kenney High, path: C:/GameDev/Assets/kenny/kenney-fonts/Fonts/Kenney High.ttf, size: 24, filter: 0}
 world:
   - entity: {name: Editor Camera, id: 0X3FD648FE597150C9}
-    SceneCamera3D: {camera: {position: [10.034995, 9.91135, 10.053053], target: [0, 0, 0], up: [0, 1, 0], fovy: 45, projection: 0}}
+    SceneCamera3D: {camera: {position: [13.688473, 9.597439, -4.529303], target: [0, 0, 0], up: [0, 1, 0], fovy: 45, projection: 0}}
     CameraController3D: {enabled: true, mode: 4}
   - entity: {name: cube, id: 0XF0748B6D75738DBF}
     Transform3D: {p: [0, 0, 0], s: [1, 1, 1], o: [0, 0, 0, 1]}
-    StaticMesh: {id: 0X0000000000000000, tint: FFFFFFFF}
+    StaticMesh: {id: 0X000000000000001, tint: FFFFFFFF}
   - entity: {name: Text, id: 0XED268265A7C20DF3}
-    Transform2D: {p: [11.7, 659.4], s: [349.5, 36.7], o: [0, 0], a: 0}
+    Transform2D: {p: [11.7, 659.4], s: [349.9, 36.7], o: [0, 0], a: 0}
     Sprite: {id: 0X0000000000000000, tint: 85, source: [0, 0, 32, 32], layer: 0}
-    TextLabel: {id: 0X0000000000000000, tint: FFFFFFFF, size: 20, spacing: 1, origin: [-16, -11], text: "Scene: scene 5: Textures & Fonts"}
+    TextLabel: {id: 0X0000000000000000, tint: FFFFFFFF, size: 20, spacing: 1, origin: [-16, -11], text: save to temporary struct}
+  - entity: {name: todo list, id: 0X69F58932DE50A1DF}
+    Transform2D: {p: [11.7, 91.4], s: [476.4, 503.7], o: [0, 0], a: 0}
+    Sprite: {id: 0X0000000000000000, tint: 85, source: [0, 0, 32, 32], layer: 0}
+    TextLabel: {id: 0X0000000000000000, tint: FFFFFFFF, size: 20, spacing: 1, origin: [-16, -11], text: "Todos: "}
+    children:
+      - entity: {name: todo-item, id: 0X91336F45BDA7F0E9}
+        Transform2D: {p: [11.7, 118.2], s: [1, 1], o: [0, 0], a: 0}
+        TextLabel: {id: 0X0000000000000000, tint: FFFFFFFF, size: 20, spacing: 1, origin: [-16, -11], text: "- Save Resources to Scene File, "}
+        children:
+          - entity: {name: todo-item (1), id: 0X1535DD3563817515}
+            Transform2D: {p: [49.1, 142.4], s: [1, 1], o: [0, 0], a: 0}
+            TextLabel: {id: 0X0000000000000000, tint: FFFFFFFF, size: 20, spacing: 1, origin: [-16, -11], text: save to temporary struct}
+      - entity: {name: todo-item (1), id: 0X15AEEA05C11657CD}
+        Transform2D: {p: [11.7, 179.4], s: [1, 1], o: [0, 0], a: 0}
+        TextLabel: {id: 0X0000000000000000, tint: FFFFFFFF, size: 20, spacing: 1, origin: [-16, -11], text: "- Read Resources from Scene File"}
